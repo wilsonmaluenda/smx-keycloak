@@ -1,0 +1,53 @@
+# Keycloak 26.8 — Production mode (command `start`, NOT `start-dev`)
+# Dedicated PostgreSQL 16 (no H2, no external DB dependency).
+#
+# NOTE (Keycloak 26.x): the legacy `--proxy=edge` option was REMOVED in 26.0.
+# Its equivalent is `KC_PROXY_HEADERS=xforwarded` + `KC_HTTP_ENABLED=true`
+# (production `start` disables HTTP by default, so edge/HTTP must be re-enabled).
+services:
+  keycloak-pg:
+    image: postgres:16
+    container_name: keycloak-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: ${KC_DB_USERNAME}
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - keycloak-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KC_DB_USERNAME} -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8
+    container_name: keycloak
+    restart: unless-stopped
+    command: start
+    environment:
+      # Database
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-pg:5432/keycloak
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      # Bootstrap admin (only applied on first start / empty DB)
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      # Hostname / HTTP
+      KC_HOSTNAME: 192.168.1.205
+      KC_HTTP_PORT: 8080
+      KC_HTTP_ENABLED: "true"
+      # Reverse proxy (edge): 26.x replacement for the removed `proxy=edge`
+      KC_PROXY_HEADERS: xforwarded
+      # Health endpoints (/health, /health/ready, /health/live)
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      keycloak-pg:
+        condition: service_healthy
+
+volumes:
+  keycloak-pgdata:
