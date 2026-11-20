@@ -64,3 +64,18 @@ docker exec -i keycloak /opt/keycloak/bin/kc.sh import --file /opt/keycloak/data
 Das Setup lässt sich per Admin-REST-API reproduzieren: `scripts/setup_smartmetrix_realm.py`
 (liest `KC_BOOTSTRAP_ADMIN_PASSWORD` aus `.env`, idempotent). Der Export wird mit
 `scripts/scrub_realm_export.py` um Secrets bereinigt.
+
+## Federation (LDAP / SAML / OIDC)
+
+Föderations-Konzept und Anleitung: **`../docs/federation.md`**.
+
+Dateien in diesem Ordner:
+
+| Datei | Zweck |
+|---|---|
+| `smartmetrix-realm.json` | Struktur-Export des zentralen Realms (inkl. Test-IdP `customer-test` + Mapper, Secrets REDACTED) |
+| `customer-realm-template.json` | Import-Vorlage für föderierte Großkunden-Realms (Rollen `customer-admin`/`customer-user`, Passwort-Policy, Platzhalter-IdP) |
+| `customer-test-realm.json` | Test-IdP-Realm (zweiter Realm, simuliert einen externen Kunden-IdP; Client `testkunde-idp`, User `alice`; Secrets REDACTED) |
+
+Test-IdP live anlegen + Broker-Login verifizieren:
+`python3 scripts/setup_federation_test.py`

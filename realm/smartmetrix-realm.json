@@ -379,7 +379,11 @@
           "attributes": {}
         }
       ],
+      "smx-federation-test": [],
       "security-admin-console": [],
+      "smx-admin-center-iam": [],
+      "smx-admin-center": [],
+      "smx-chatbot": [],
       "admin-cli": [],
       "account-console": [],
       "broker": [
@@ -480,7 +484,8 @@
           "containerId": "e538754a-7800-465c-9a4c-0b6e5ceaf568",
           "attributes": {}
         }
-      ]
+      ],
+      "smx-clearing-manager": []
     }
   },
   "groups": [
@@ -497,6 +502,15 @@
       "id": "dca8e85a-bbcb-4628-bc0c-f0b3bbf612d0",
       "name": "tenants/TENANT_001",
       "path": "/tenants/TENANT_001",
+      "subGroups": [],
+      "attributes": {},
+      "realmRoles": [],
+      "clientRoles": {}
+    },
+    {
+      "id": "867bad54-c5ea-49b3-a361-2cf1cbcfbe8c",
+      "name": "tenants/TENANT_IAMTEST",
+      "path": "/tenants/TENANT_IAMTEST",
       "subGroups": [],
       "attributes": {},
       "realmRoles": [],
@@ -570,7 +584,7 @@
         {
           "type": "password",
           "placeholder": true,
-          "note": "set via admin-cli; initial pw in initial-superuser-credentials.txt (gitignored)"
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
         }
       ],
       "disableableCredentialTypes": [],
@@ -586,6 +600,66 @@
       ]
     },
     {
+      "id": "4a773d3b-b9e6-44ce-806c-50b6e745d2c9",
+      "username": "alice",
+      "firstName": "Alice",
+      "lastName": "Test",
+      "email": "alice@testkunde.example",
+      "emailVerified": true,
+      "enabled": true,
+      "totp": false,
+      "credentials": [
+        {
+          "type": "password",
+          "placeholder": true,
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
+        }
+      ],
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "federatedIdentities": [
+        {
+          "identityProvider": "customer-test",
+          "userId": "46ea1d6d-19c2-4e20-8cde-423e1e87ae86",
+          "userName": "alice"
+        }
+      ],
+      "realmRoles": [
+        "default-roles-smartmetrix",
+        "customer-user"
+      ],
+      "groups": [
+        "/tenants/TENANT_001"
+      ]
+    },
+    {
+      "id": "0a2400e1-052a-4f5e-af73-0a8d85f2cd07",
+      "username": "iamtest@smartmetrix.de",
+      "firstName": "IAM",
+      "lastName": "Test",
+      "email": "iamtest@smartmetrix.de",
+      "emailVerified": true,
+      "enabled": true,
+      "totp": false,
+      "credentials": [
+        {
+          "type": "password",
+          "placeholder": true,
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
+        }
+      ],
+      "disableableCredentialTypes": [],
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ],
+      "realmRoles": [
+        "operator"
+      ],
+      "groups": [
+        "/tenants/TENANT_IAMTEST"
+      ]
+    },
+    {
       "id": "a8c4699f-c804-4dc8-9345-b20af614f9f2",
       "username": "maria",
       "email": "maria@smartmetrix.de",
@@ -596,7 +670,7 @@
         {
           "type": "password",
           "placeholder": true,
-          "note": "set via admin-cli; initial pw in initial-superuser-credentials.txt (gitignored)"
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
         }
       ],
       "disableableCredentialTypes": [],
@@ -622,7 +696,7 @@
         {
           "type": "password",
           "placeholder": true,
-          "note": "set via admin-cli; initial pw in initial-superuser-credentials.txt (gitignored)"
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
         }
       ],
       "disableableCredentialTypes": [],
@@ -638,8 +712,35 @@
       ]
     },
     {
+      "id": "9dba2d13-45fd-411c-b119-34302647d7a2",
+      "username": "service-account-smx-admin-center-iam",
+      "emailVerified": false,
+      "enabled": true,
+      "totp": false,
+      "credentials": [
+        {
+          "type": "password",
+          "placeholder": true,
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
+        }
+      ],
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-smartmetrix"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "realm-admin"
+        ]
+      },
+      "groups": []
+    },
+    {
       "id": "ebd0cb24-d609-46ef-bc3d-82542714186e",
       "username": "wilson",
+      "firstName": "Wilson",
+      "lastName": "Smartmetrix",
       "email": "wilson@smartmetrix.de",
       "emailVerified": true,
       "enabled": true,
@@ -648,13 +749,11 @@
         {
           "type": "password",
           "placeholder": true,
-          "note": "set via admin-cli; initial pw in initial-superuser-credentials.txt (gitignored)"
+          "note": "set via admin-cli; initial pw in a gitignored credentials file"
         }
       ],
       "disableableCredentialTypes": [],
-      "requiredActions": [
-        "UPDATE_PASSWORD"
-      ],
+      "requiredActions": [],
       "realmRoles": [
         "default-roles-smartmetrix",
         "superadmin"
@@ -978,6 +1077,266 @@
         "roles",
         "basic",
         "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "organization",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "f3bff8b9-3a98-4406-b7c9-c05d70d2c149",
+      "clientId": "smx-admin-center",
+      "name": "SMX Admin Center",
+      "description": "Frontend (React/Vite) des SMX Admin Center — OIDC Authorization Code Flow + PKCE (S256), public SPA",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://192.168.1.204/*",
+        "http://192.168.1.200:5173/*",
+        "http://localhost:5173/*",
+        "http://192.168.1.200/*",
+        "http://127.0.0.1:5173/*"
+      ],
+      "webOrigins": [
+        "http://192.168.1.200:5173",
+        "http://192.168.1.200",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://192.168.1.204"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "backchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "+##http://192.168.1.204/*##http://192.168.1.200/*##http://192.168.1.200:5173/*##http://localhost:5173/*##http://127.0.0.1:5173/*",
+        "pkce.code.challenge.method": "S256",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "tenant"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "organization",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "23813731-3137-4694-ba5e-bade8ba197fd",
+      "clientId": "smx-admin-center-iam",
+      "name": "SMX Admin Center IAM",
+      "description": "Service account for the smx-admin-center IAM area (tenants/users/roles/password via Keycloak Admin REST).",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "client.secret.creation.time": "REDACTED"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "service_account",
+        "acr",
+        "kc-admin-api",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "tenant"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "organization",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "8ca54931-05f5-4e67-a925-542eda5adcf3",
+      "clientId": "smx-chatbot",
+      "name": "SMX Chatbot",
+      "description": "SMX Chatbot (tenant RAG) — OIDC Authorization Code + PKCE (S256), confidential",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://192.168.1.203:8000/*"
+      ],
+      "webOrigins": [
+        "http://192.168.1.203:8000"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "client.secret.creation.time": "REDACTED",
+        "backchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "+##http://192.168.1.203:8000/*",
+        "pkce.code.challenge.method": "S256",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "tenant"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "organization",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "aeff4928-ece4-4703-a664-ad33f575b978",
+      "clientId": "smx-clearing-manager",
+      "name": "SMX Clearing Manager",
+      "description": "Backend des Clearing Managers — OIDC Authorization Code + PKCE (S256), confidential",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://192.168.1.50:8081/*"
+      ],
+      "webOrigins": [
+        "http://192.168.1.50:8081"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "client.secret.creation.time": "REDACTED",
+        "backchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "+##http://192.168.1.50:8081/*",
+        "pkce.code.challenge.method": "S256",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "tenant"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "organization",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "e5c5e0bd-9406-4746-946e-353241e91f1d",
+      "clientId": "smx-federation-test",
+      "name": "Federation Test Client (test-only)",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://localhost:9999/callback"
+      ],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "tenant"
       ],
       "optionalClientScopes": [
         "address",
@@ -1769,8 +2128,63 @@
   "enabledEventTypes": [],
   "adminEventsEnabled": false,
   "adminEventsDetailsEnabled": false,
-  "identityProviders": [],
-  "identityProviderMappers": [],
+  "identityProviders": [
+    {
+      "alias": "customer-test",
+      "displayName": "Testkunde GmbH (OIDC)",
+      "internalId": "1d52ebb1-8f67-431b-a336-85fcb799e757",
+      "providerId": "oidc",
+      "enabled": true,
+      "trustEmail": true,
+      "firstBrokerLoginFlowAlias": "first broker login",
+      "config": {
+        "userInfoUrl": "http://192.168.1.205:8080/realms/customer-test/protocol/openid-connect/userinfo",
+        "validateSignature": "true",
+        "clientId": "testkunde-idp",
+        "tokenUrl": "http://192.168.1.205:8080/realms/customer-test/protocol/openid-connect/token",
+        "jwksUrl": "http://192.168.1.205:8080/realms/customer-test/protocol/openid-connect/certs",
+        "backchannelSupported": "false",
+        "issuer": "http://192.168.1.205:8080/realms/customer-test",
+        "useJwksUrl": "true",
+        "authorizationUrl": "http://192.168.1.205:8080/realms/customer-test/protocol/openid-connect/auth",
+        "clientAuthMethod": "client_secret_basic",
+        "disableUserInfo": "false",
+        "logoutUrl": "http://192.168.1.205:8080/realms/customer-test/protocol/openid-connect/logout",
+        "syncMode": "IMPORT",
+        "defaultScopes": "openid email profile",
+        "clientSecret": "REDACTED"
+      },
+      "types": [
+        "USER_AUTHENTICATION",
+        "CLIENT_ASSERTION",
+        "TRUST_MATERIAL",
+        "EXCHANGE_EXTERNAL_TOKEN",
+        "JWT_AUTHORIZATION_GRANT"
+      ]
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "id": "c3454796-2bca-43d3-b773-cdf883c42370",
+      "name": "tenant-group",
+      "identityProviderAlias": "customer-test",
+      "identityProviderMapper": "oidc-hardcoded-group-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "group": "/tenants/TENANT_001"
+      }
+    },
+    {
+      "id": "1e130189-abca-47d1-a6e4-102765caae28",
+      "name": "customer-user-role",
+      "identityProviderAlias": "customer-test",
+      "identityProviderMapper": "oidc-hardcoded-role-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "role": "customer-user"
+      }
+    }
+  ],
   "components": {
     "org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy": [
       {

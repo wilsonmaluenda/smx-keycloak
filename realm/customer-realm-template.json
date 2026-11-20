@@ -1,0 +1,84 @@
+{
+  "realm": "customer-<KUNDE>",
+  "displayName": "<Kundenname>",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(12) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and passwordHistory(5) and forceExpiredPasswordChange(90)",
+  "roles": {
+    "realm": [
+      {
+        "name": "customer-admin",
+        "description": "Kunden-Administrator: darf Nutzer/Rollen im eigenen Kunden-Realm verwalten"
+      },
+      {
+        "name": "customer-user",
+        "description": "Kunden-Benutzer: Standardrolle fuer f\u00f6derierte Endanwender"
+      }
+    ]
+  },
+  "groups": [],
+  "identityProviders": [
+    {
+      "alias": "<IDP_ALIAS>",
+      "displayName": "<IdP-Anzeigename>",
+      "internalId": null,
+      "providerId": "oidc",
+      "enabled": true,
+      "trustEmail": false,
+      "storeToken": false,
+      "addReadTokenRoleOnCreate": false,
+      "authenticateByDefault": false,
+      "linkOnly": false,
+      "firstBrokerLoginFlowAlias": "first broker login",
+      "postBrokerLoginFlowAlias": "",
+      "config": {
+        "clientId": "<CLIENT_ID>",
+        "clientSecret": "<CLIENT_SECRET_NUR_IN_.env>",
+        "authorizationUrl": "https://<idp>/authorize",
+        "tokenUrl": "https://<idp>/token",
+        "logoutUrl": "https://<idp>/logout",
+        "issuer": "https://<idp>/",
+        "defaultScopes": "openid email profile",
+        "clientAuthMethod": "client_secret_basic",
+        "syncMode": "IMPORT",
+        "useJwksUrl": "true",
+        "jwksUrl": "https://<idp>/.well-known/jwks.json",
+        "validateSignature": "true",
+        "backchannelSupported": "false",
+        "loginHint": "",
+        "uiLocales": "",
+        "prompt": "",
+        "pkceEnabled": "false",
+        "disableUserInfo": "false"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "tenant-group",
+      "identityProviderAlias": "<IDP_ALIAS>",
+      "identityProviderMapper": "oidc-hardcoded-group-idp-mapper",
+      "config": {
+        "group": "/tenants/<TENANT_ID>",
+        "syncMode": "INHERIT"
+      }
+    },
+    {
+      "name": "customer-user-role",
+      "identityProviderAlias": "<IDP_ALIAS>",
+      "identityProviderMapper": "oidc-hardcoded-role-idp-mapper",
+      "config": {
+        "role": "customer-user",
+        "syncMode": "INHERIT"
+      }
+    }
+  ],
+  "components": {}
+}

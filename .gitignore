@@ -6,3 +6,7 @@ initial-superuser-credentials.txt
 
 # OIDC client secrets (generated, chmod 600)
 oidc-clients.env
+
+# IAM service-account client secret (chmod 600)
+iam-service-account-credentials.txt
+federation-test-secrets.txt
