@@ -148,7 +148,11 @@ def build_client(c):
         "serviceAccountsEnabled": False,
         "authorizationServicesEnabled": False,
         "consentRequired": False,
-        "fullScopeAllowed": False,
+        # fullScopeAllowed=True ist PFLICHT: mit False wird der Client auf
+        # explizite Role-Scope-Mappings eingeschränkt (die hier leer sind) und
+        # der Access-Token enthält KEIN realm_access.roles/resource_access mehr
+        # (Regression vs. altem `smx`-Realm). Die Frontends lesen realm_access.roles.
+        "fullScopeAllowed": True,
         "redirectUris": c["redirectUris"],
         "webOrigins": c["webOrigins"],
         "attributes": attrs,
