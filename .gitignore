@@ -3,3 +3,6 @@
 
 # Initial superuser passwords (generated, temporary, chmod 600)
 initial-superuser-credentials.txt
+
+# OIDC client secrets (generated, chmod 600)
+oidc-clients.env
